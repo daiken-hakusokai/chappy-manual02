@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPT初期設定・業務利用ガイド｜建築設計実務向け／社員共通設定版</title>
+<style>
+:root {
+  --bg:#f6f8fb; --panel:#ffffff; --ink:#182333; --muted:#5f6b7a; --line:#d8e0ea;
+  --brand:#0b4b78; --brand2:#0f6da8; --soft:#eaf4fb; --warn:#fff7e6; --warn-line:#f0c36a;
+  --code:#f8fafc;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Yu Gothic",Meiryo,sans-serif; color:var(--ink); background:var(--bg); line-height:1.8; }
+a { color:var(--brand2); overflow-wrap:anywhere; }
+.hero { background:linear-gradient(135deg,#073a5f,#0f6da8); color:#fff; padding:56px 24px 44px; }
+.hero-inner { max-width:1120px; margin:0 auto; }
+.hero h1 { margin:0 0 12px; font-size:clamp(1.8rem,3.5vw,3rem); line-height:1.25; letter-spacing:.02em; }
+.hero .subtitle { margin:0; font-size:1.15rem; opacity:.92; }
+.hero .badge { display:inline-block; margin-top:22px; padding:6px 14px; border:1px solid rgba(255,255,255,.45); border-radius:999px; font-size:.92rem; background:rgba(255,255,255,.12); }
+.layout { max-width:1120px; margin:0 auto; padding:28px 24px 64px; display:grid; grid-template-columns:280px minmax(0,1fr); gap:24px; }
+.toc { position:sticky; top:16px; align-self:start; background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:18px; box-shadow:0 8px 24px rgba(18,38,63,.06); }
+.toc h2 { margin:0 0 12px; font-size:1.05rem; color:var(--brand); }
+.toc nav { display:flex; flex-direction:column; gap:4px; max-height:calc(100vh - 120px); overflow:auto; }
+.toc a { display:grid; grid-template-columns:2.2em 1fr; gap:8px; padding:7px 8px; border-radius:10px; color:var(--ink); text-decoration:none; font-size:.93rem; line-height:1.45; }
+.toc a:hover { background:var(--soft); color:var(--brand); }
+.toc span { color:var(--brand2); font-weight:700; }
+.content { min-width:0; }
+.summary-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-bottom:24px; }
+.summary-card, .section-card { background:var(--panel); border:1px solid var(--line); border-radius:18px; box-shadow:0 8px 24px rgba(18,38,63,.06); }
+.summary-card { padding:18px 20px; }
+.summary-card p { margin:0; }
+.section-card { padding:28px; margin-bottom:22px; scroll-margin-top:18px; }
+h2 { margin:0 0 18px; color:var(--brand); font-size:1.45rem; line-height:1.45; border-bottom:2px solid var(--soft); padding-bottom:10px; }
+.sec-num { display:inline-flex; align-items:center; justify-content:center; width:2.1em; height:2.1em; margin-right:.55em; border-radius:999px; background:var(--brand); color:#fff; font-size:.86rem; vertical-align:middle; }
+h3 { margin:24px 0 10px; font-size:1.05rem; color:#24364a; padding-left:12px; border-left:4px solid var(--brand2); }
+p { margin:0 0 12px; }
+ol { margin:8px 0 14px; padding-left:1.7em; }
+li { margin:3px 0; }
+.note, .emphasis { padding:12px 14px; border-radius:12px; }
+.note { background:var(--warn); border:1px solid var(--warn-line); }
+.emphasis { background:var(--soft); border:1px solid #b8d7ea; }
+.copybox { margin:14px 0 18px; border:1px solid var(--line); border-radius:14px; background:var(--code); overflow:hidden; }
+.copybox::before { content:"コピー用"; display:block; padding:7px 12px; background:#edf2f7; color:var(--muted); font-size:.82rem; font-weight:700; border-bottom:1px solid var(--line); }
+pre { margin:0; padding:16px; white-space:pre-wrap; word-break:break-word; font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace; font-size:.92rem; line-height:1.7; }
+.footer { max-width:1120px; margin:0 auto; padding:0 24px 48px; color:var(--muted); font-size:.9rem; }
+@media (max-width: 900px) {
+  .layout { grid-template-columns:1fr; padding:20px 16px 48px; }
+  .toc { position:relative; top:0; }
+  .summary-grid { grid-template-columns:1fr; }
+  .section-card { padding:22px 18px; }
+}
+@media print {
+  .toc { position:static; box-shadow:none; }
+  .hero { background:#fff; color:#000; border-bottom:2px solid #ccc; }
+  .layout { display:block; }
+  .section-card, .summary-card { box-shadow:none; break-inside:avoid; }
+  a { color:#000; text-decoration:none; }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <h1>ChatGPT初期設定・業務利用ガイド</h1>
+    <p class="subtitle">建築設計実務向け／社員共通設定版</p>
+    <span class="badge">正式版</span>
+  </div>
+</header>
+<div class="layout">
+  <aside class="toc">
+    <h2>目次</h2>
+    <nav><a href="#sec-1"><span>1</span>はじめに</a>
+<a href="#sec-2"><span>2</span>最初に行う設定</a>
+<a href="#sec-3"><span>3</span>カスタム指示に貼り付ける文章</a>
+<a href="#sec-4"><span>4</span>メモリに保存させる文章</a>
+<a href="#sec-5"><span>5</span>改行で誤送信しないための使い方</a>
+<a href="#sec-6"><span>6</span>複雑な質問をするときの冒頭文</a>
+<a href="#sec-7"><span>7</span>建築設計業務で使う入力テンプレート</a>
+<a href="#sec-8"><span>8</span>法規確認で使う入力テンプレート</a>
+<a href="#sec-9"><span>9</span>報告書作成で使う入力テンプレート</a>
+<a href="#sec-10"><span>10</span>入力してよい情報、避ける情報</a>
+<a href="#sec-11"><span>11</span>一時チャットの使い方</a>
+<a href="#sec-12"><span>12</span>Thinkingまでの使い分け</a>
+<a href="#sec-13"><span>13</span>社員向け運用ルール</a>
+<a href="#sec-14"><span>14</span>著作権・知財・第三者資料の扱い（追加）</a>
+<a href="#sec-15"><span>15</span>社内通知文の例</a>
+<a href="#sec-16"><span>16</span>管理職・推進担当向け補足</a>
+<a href="#sec-17"><span>17</span>社員向け最短手順</a>
+<a href="#sec-18"><span>18</span>今後の整備推奨</a>
+<a href="#sec-19"><span>19</span>参考URL</a></nav>
+  </aside>
+  <main class="content">
+    <div class="summary-grid"><div class="summary-card"><p>作成目的：ChatGPTを初めて使う社員でも、誤情報を避け、根拠を確認し、建築設計業務に使える回答を得るための初期設定と入力方法を統一する。</p></div>
+<div class="summary-card"><p>利用前提：本資料は、当社が承認したChatGPT Businessワークスペースでの業務利用を対象とする。無料版、個人アカウント、未承認AI、会社外端末での業務利用は禁止する。社員が利用できるモデルは原則として通常モデル及びThinkingまでとし、Pro専用機能、Deep research、Agent、Codex、画像生成など追加費用・追加リスクを伴う機能は、社内運用マニュアルに従い事前許可を得る。</p></div>
+<div class="summary-card"><p>想定用途：設計検討、法規確認の下調べ、行政協議資料、発注者説明資料、議事録、比較表、報告書、チェックリスト作成。</p></div>
+<div class="summary-card"><p>適用範囲：本資料は「ChatGPT Business社内運用マニュアル」の補助資料であり、社内規程、契約、発注者条件、守秘義務、個人情報保護、著作権・知的財産関連ルールに反する使い方はできない。判断に迷う場合は、社内運用マニュアル及び担当部門の指示を優先する。</p></div></div>
+    <section id="sec-1" class="section-card">
+  <h2><span class="sec-num">1</span>はじめに</h2>
+  <p>ChatGPTは、建築設計業務における下書き、整理、比較、論点抽出、チェックリスト作成に有効です。</p>
+<p>ただし、ChatGPTの回答は最終的な設計判断、法的判断、行政判断ではありません。</p>
+<p class="emphasis">特に、建築基準法、消防法、条例、告示、行政資料、メーカー仕様、コスト、工期、製品仕様に関する内容は、必ず公式資料または一次情報で確認してください。</p>
+<p>本資料では、全社員が最初に設定すべき内容と、業務で安全に使うための入力方法を整理します。</p>
+<p class="emphasis">本資料だけで利用可否を判断せず、業務利用できるAI、アカウント、端末、入力禁止情報、クレジット機能、インシデント対応については、必ず社内運用マニュアルのルールに従ってください。</p>
+</section><section id="sec-2" class="section-card">
+  <h2><span class="sec-num">2</span>最初に行う設定</h2>
+  <p class="emphasis">設定作業は、当社ChatGPT Businessワークスペースにログインした状態で、会社PCまたは会社貸与端末から行ってください。私的利用、無料版・個人アカウントでの業務利用、会社外端末での業務利用、音声機能の原則利用は禁止です。</p>
+<p>画面構成や項目名は変更される場合があります。以下の手順と実際の画面が異なる場合は、同等の「カスタム指示」「パーソナライズ」「メモリ」設定を確認してください。2つの入力欄が表示されない場合は、3-1と3-2を1つのカスタム指示欄にまとめて貼り付けてください。</p>
+<h3>Web版・デスクトップ版</h3>
+<ol>
+<li>1. 画面左下または右上のアカウント名／アイコンをクリックする。</li>
+<li>2. 設定を開く。</li>
+<li>3. パーソナライズを開く。</li>
+<li>4. カスタム指示を開く。</li>
+<li>5. 「カスタマイズを有効にする」をオンにする。</li>
+<li>6. 本資料の「3-1」「3-2」の文章を貼り付ける。</li>
+</ol>
+<h3>iPhone・Android</h3>
+<ol>
+<li>1. 設定を開く。</li>
+<li>2. ChatGPTをカスタマイズを開く。</li>
+<li>3. 「カスタマイズを有効にする」をオンにする。</li>
+<li>4. 本資料の「3-1」「3-2」の文章を貼り付ける。</li>
+</ol>
+<p class="emphasis">公式情報：OpenAIヘルプでは、カスタム指示はChatGPTに回答時に考慮してほしいことを共有する機能であり、すべてのチャットにすぐ適用されると説明されています。</p>
+<p>出典：<a href="https://help.openai.com/ja-jp/articles/8096356-chatgpt-custom-instructions" target="_blank" rel="noopener">https://help.openai.com/ja-jp/articles/8096356-chatgpt-custom-instructions</a></p>
+</section><section id="sec-3" class="section-card">
+  <h2><span class="sec-num">3</span>カスタム指示に貼り付ける文章</h2>
+  <p class="note">注意：カスタム指示の長文入力欄には文字数制限があります。社内配布用として、短く実務要件を凝縮した共通文にしています。</p>
+<p>カスタム指示には、回答方針・業務上の注意・根拠確認の姿勢のみを入れてください。案件名、顧客名、個人名、正確な住所、契約・見積・入札情報、未公開図面、BIM、CAD、仕様書、積算資料、認証情報は入れないでください。</p>
+<h3>3-1. 「ChatGPTに知っておいてほしいこと」に貼る文章</h3>
+<div class="copybox"><pre>私は日本の建築設計実務でChatGPTを使用します。
+この利用は、当社が承認したChatGPT Businessワークスペースでの業務利用を前提とします。無料版、個人アカウント、未承認AI、会社外端末での業務利用は行いません。
+主な用途は、設計検討、法規確認の下調べ、行政協議資料、発注者説明資料、社内検討資料、報告書、議事録、技術比較、設計根拠整理、チェックリスト作成です。
+回答では、日本の建築実務、建築基準法、消防法、バリアフリー、省エネ、都市計画、自治体条例、告示、技術基準、公共資料、メーカー仕様、行政協議、施工性、維持管理、コストを意識してください。
+虚偽、推測、根拠不明の断定は避けてください。ただしAIの出力には誤りが混ざる可能性があるため、最終的な確認と判断は利用者が行う前提です。
+法令、基準、数値、行政情報、製品情報、技術資料を述べる場合は、可能な限り公式情報または一次情報を優先してください。
+根拠が確認できない場合は、「不明」「要確認」「根拠未確認」と明記し、URLや文書名を推測で作らないでください。URL、文書名、条文番号、発行元、確認日を可能な範囲で示してください。
+入力内容に機密情報、顧客情報、個人情報、契約・見積・入札情報、未公開の図面・BIM・CAD・仕様書・積算資料、認証情報が含まれる可能性がある場合は、匿名化・要約・伏字化し、必要最小限の情報だけで回答してください。</pre></div>
+<h3>3-2. 「ChatGPTにどのように回答してほしいか」に貼る文章</h3>
+<div class="copybox"><pre>日本語で回答してください。
+建築設計事務所の実務報告調とし、簡潔かつ正確に整理してください。
+過度な装飾、コードブロック、不要なマークダウンは使わず、プレーンテキスト中心で作成してください。
+複雑な依頼、法規判断、行政協議、設計判断、報告書作成、比較検討、前提条件が不足している依頼では、いきなり最終回答を作成せず、先に依頼内容の解釈、想定成果物、不明点、確認事項、分析・提案の進め方を示してください。
+前提条件が十分に与えられている場合は、仮定を明記したうえで下書きを作成して構いません。確認が必要な事項は、本文中に「要確認」として残してください。
+報告書は原則として、結論、前提条件、根拠、検討内容、リスク、確認事項、次アクションの順で整理してください。
+設計判断が必要な場合は、推奨案、代替案、採用理由、残課題を明示してください。
+外部提出、対外説明、行政協議、発注者説明、契約・見積・入札、法規判断に使用する前には、人による確認、一次情報の確認、社内レビューを前提としてください。</pre></div>
+</section><section id="sec-4" class="section-card">
+  <h2><span class="sec-num">4</span>メモリに保存させる文章</h2>
+  <p>メモリに保存してよいのは、一般的な回答方針や文体の希望に限ります。案件名、顧客名、個人名、正確な住所、契約・見積・入札情報、未公開成果物、社外秘資料、認証情報は、メモリに保存させないでください。</p>
+<p>チャット画面に、次の文章をそのまま送信してください。</p>
+<p>以下を今後の会話のために覚えてください。</p>
+<p>私は建築設計実務でChatGPTを使用します。</p>
+<p>回答は日本語、建築実務向け、報告調、根拠重視、推測禁止を基本にしてください。</p>
+<p>法規、告示、条例、行政資料、メーカー仕様、公共資料については、公式情報または一次情報を優先してください。</p>
+<p>不明な場合は断定せず、「不明」「要確認」「根拠未確認」と明示してください。</p>
+<p>複雑な依頼では、いきなり最終回答せず、まず依頼内容の解釈、確認事項、進め方を確認してください。</p>
+<p>案件名、顧客名、個人情報、契約・見積・入札情報、未公開図面、BIM、CAD、仕様書、積算資料、認証情報は記憶しないでください。</p>
+<p class="note">補足：メモリは、将来の会話で好みや前提を反映させる機能です。OpenAIヘルプでは、保存済みメモリやチャット履歴参照は設定から管理できると説明されています。</p>
+<p>メモリ設定の有無にかかわらず、残したくない情報や業務上保護すべき情報を入力しないことを原則としてください。</p>
+<p>出典：<a href="https://help.openai.com/en/articles/8590148-memory-in-chatgpt-remembering-what-you-chat-about" target="_blank" rel="noopener">https://help.openai.com/en/articles/8590148-memory-in-chatgpt-remembering-what-you-chat-about</a></p>
+</section><section id="sec-5" class="section-card">
+  <h2><span class="sec-num">5</span>改行で誤送信しないための使い方</h2>
+  <p>PCで長い質問を入力する場合は、次を標準運用にしてください。</p>
+<div class="copybox"><pre>
+改行：Shift + Enter
+送信：Enter
+長文の依頼：Word、メモ帳、OneNote、Teams下書き等で先に作成し、最後にChatGPTへ貼り付ける。
+複雑な依頼の冒頭：「まだ最終回答しないでください。」を入れる。
+Word等で下書きする段階でも、貼り付け前に案件名・顧客名・個人情報・正確な住所・未公開資料・認証情報が含まれていないか確認してください。
+</pre></div>
+</section><section id="sec-6" class="section-card">
+  <h2><span class="sec-num">6</span>複雑な質問をするときの冒頭文</h2>
+  <p>複雑な依頼では、次の一文を最初に入れてください。</p>
+<p>まだ最終回答しないでください。</p>
+<p>まず、依頼内容の解釈、確認事項、不足している前提条件、分析・提案の進め方だけを返してください。</p>
+<p>この一文を入れることで、ChatGPTがいきなり完成版を作るのではなく、確認を挟みやすくなります。</p>
+<p class="emphasis">ただし、すでに必要な前提条件が整理されている場合は、「仮定を明記して下書きを作成してください」と指示して構いません。確認不足の事項は「要確認」として残してください。</p>
+</section><section id="sec-7" class="section-card">
+  <h2><span class="sec-num">7</span>建築設計業務で使う入力テンプレート</h2>
+  <p>以下をコピーして、案件ごとに必要事項を記入してください。</p>
+<p class="note">入力前共通ルール：案件名、顧客名、個人名、正確な住所・地番、未公開図面、BIM、CAD、仕様書、積算資料、契約・見積・入札情報、認証情報は入力しないでください。必要な場合は、自治体名、用途、規模、設計段階などに一般化し、匿名化・要約・伏字化してください。</p>
+<div class="copybox"><pre>まだ最終回答しないでください。
+まず、依頼内容の解釈、確認事項、不足している前提条件、分析・提案の進め方だけを返してください。
+目的：
+発注者説明用／行政協議用／社内検討用／設計根拠整理用／議事録整理用／比較検討用
+対象：
+建物用途：
+所在地：原則として市区町村または自治体名まで。案件を特定できる住所・地番・施設名は入力しない。
+規模：
+階数：
+構造：
+設計段階：
+対象範囲：
+検討したい内容：
+例：避難計画、排煙、防火区画、延焼ライン、バリアフリー、省エネ、設備方式、外装仕様、コスト比較、施工性、維持管理
+前提条件：
+確定事項：
+未確定事項：
+行政協議済み事項：行政名や担当者名は必要に応じて伏せ、協議内容は要約して記載する。
+手元資料：資料名、発行元、版、該当箇所のみ。資料本文の全文貼付や図表の大量貼付は避ける。
+求める成果物：
+報告書／比較表／チェックリスト／行政協議メモ／発注者説明文／議事録／質疑回答案
+出力条件：
+虚偽の記載はしない。ただしAIの回答にも誤りがあり得るため、断定できない箇所は「要確認」とする。
+不明点は「不明」または「要確認」と明記する。
+法令、基準、行政資料、メーカー資料などの根拠URL、文書名、条文番号、発行元、確認日を付ける。URLが不明な場合は推測で作らない。
+根拠がない推測はしない。
+設計者としての判断、リスク、次アクションを示す。
+出力はプレーンテキストとする。</pre></div>
+</section><section id="sec-8" class="section-card">
+  <h2><span class="sec-num">8</span>法規確認で使う入力テンプレート</h2>
+  <p>以下をコピーして使ってください。</p>
+<p class="note">法規確認は下調べであり、最終判断ではありません。建築基準法、消防法、条例、告示、審査機関・行政の運用、自治体資料は、必ず一次情報で確認してください。</p>
+<div class="copybox"><pre>まだ最終回答しないでください。
+まず、適用法令、確認すべき前提条件、不足資料、行政確認事項を整理してください。
+確認したい内容：
+例：直通階段、排煙、防火区画、内装制限、避難距離、延焼のおそれのある部分、バリアフリー、省エネ適判、用途変更
+建物概要：
+所在地：原則として自治体名まで。正確な住所・地番・施設名は入力しない。
+用途：
+構造：
+階数：
+延べ面積：
+対象階：
+対象室：必要に応じて一般名に置き換える。
+対象面積：
+既存／新築／増築／改修：
+確認してほしいこと：
+適用条文
+判断結果
+根拠URL・文書名・条文番号・発行元・確認日
+未確認事項
+行政または審査機関へ確認すべき事項
+注意：
+最終判断は、設計者による条文確認、行政協議、審査機関確認を前提とする。
+AIが示したURL、条文番号、数値、条例名、行政資料名は、存在確認と最新版確認を必ず行う。</pre></div>
+</section><section id="sec-9" class="section-card">
+  <h2><span class="sec-num">9</span>報告書作成で使う入力テンプレート</h2>
+  <p>以下をコピーして使ってください。</p>
+<p class="note">報告書作成時も、案件を特定できる情報、未公開成果物、発注者から提供された要保護情報、第三者著作物の全文・図表・写真は入力しないでください。</p>
+<div class="copybox"><pre>以下の条件で、建築設計業務用の報告書を作成してください。
+対象：
+ここに建物用途、部位、検討テーマを記載
+目的：
+発注者説明／社内確認／行政協議／設計判断／コスト比較／施工性確認
+前提条件：
+所在地：原則として自治体名まで。正確な住所・地番・施設名は入力しない。
+用途：
+規模：
+構造：
+設計段階：
+検討範囲：
+作成条件：
+虚偽の記載はしない。ただしAIの回答にも誤りがあり得るため、断定できない箇所は「要確認」とする。
+不明点は「不明」または「要確認」と明記する。
+法令、基準、行政資料、メーカー資料などの根拠URL、文書名、条文番号、発行元、確認日を付ける。URLが不明な場合は推測で作らない。
+根拠がない推測はしない。
+設計者としての判断、リスク、次アクションを示す。
+出力はプレーンテキストとする。
+出力構成：
+結論
+前提条件
+根拠資料
+検討内容
+設計上の留意点
+リスク
+未確認事項
+次アクション</pre></div>
+</section><section id="sec-10" class="section-card">
+  <h2><span class="sec-num">10</span>入力してよい情報、避ける情報</h2>
+  <h3>入力してよい例</h3>
+<p>一般化した検討条件</p>
+<p>匿名化した建物概要</p>
+<p>公開済みの法令、告示、条例、技術基準</p>
+<p>公開済みのメーカー資料のうち、必要箇所を要約した内容または最小限の引用</p>
+<p>個人名や社外秘情報を除いた議事録要約</p>
+<p>自社内で共有可能な一般的な技術比較条件</p>
+<p>出典、文書名、版、発行元、確認日など、根拠確認に必要なメタ情報</p>
+<h3>入力を避ける情報</h3>
+<p>個人情報</p>
+<p>顧客情報</p>
+<p>契約、見積、入札などの未公開情報</p>
+<p>成果物原本</p>
+<p>社外秘の図面、BIM、CAD、仕様書、積算資料</p>
+<p>ID、パスワード、APIキー、アクセストークン、リフレッシュトークン等の認証情報</p>
+<p>発注者から提供された要保護情報</p>
+<p>公開承諾のない写真、図面、提案書、メール全文</p>
+<p>公開資料であっても、資料本文の全文貼付、図表・写真の転載、大量コピー、利用規約に反する入力</p>
+<p>特定の建築家、設計事務所、作家、ブランド、キャラクター、作品名の作風をそのまま模倣させる依頼</p>
+<p>第三者著作物に依拠した画像、文章、コピー、パースを外部提出物に使うことを前提とした依頼</p>
+</section><section id="sec-11" class="section-card">
+  <h2><span class="sec-num">11</span>一時チャットの使い方</h2>
+  <p class="note">一時チャットは、機密情報の入力を許可する機能ではありません。機密情報、顧客情報、個人情報、契約・見積・入札情報、未公開図面、BIM、CAD、仕様書、積算資料、認証情報は、一時チャットであっても入力しないでください。</p>
+<p class="note">一時チャットは、匿名化・要約・伏字化した相談について、通常のチャット履歴やメモリに残したくない場合に使用を検討する機能です。</p>
+<p>OpenAIヘルプでは、一時チャットではChatGPTがパーソナライズ用メモリにアクセスしたり作成したりしないこと、履歴に表示されず、モデル改善には使用されないことが説明されています。ただし、安全上の目的でコピーが最大30日間保持される場合があるとされています。</p>
+<p class="emphasis">GPTや外部連携、アクション等を利用する場合、処理のために第三者サービスへデータが送信される場合があります。外部連携の無断実施は禁止し、業務利用では社内承認済みの機能だけを使用してください。</p>
+<p>出典：<a href="https://help.openai.com/ja-jp/articles/8914046-temporary-chat-faq" target="_blank" rel="noopener">https://help.openai.com/ja-jp/articles/8914046-temporary-chat-faq</a></p>
+</section><section id="sec-12" class="section-card">
+  <h2><span class="sec-num">12</span>Thinkingまでの使い分け</h2>
+  <p class="note">利用枠や追加クレジットの扱いは変更される場合があります。通常は通常モデルで作成し、複雑・高リスク・長文整理・矛盾点洗い出しなど、必要な場合に限りThinkingを使用してください。Pro専用機能、Deep research、Agent、Codex、画像生成などは、社内運用マニュアルに従い、禁止または許可制として扱います。</p>
+<h3>通常の依頼</h3>
+<p>文章の言い換え、議事録整理、簡単な要約、メール文案、チェックリスト作成は通常モデルでよい。</p>
+<h3>Thinking推奨</h3>
+<p>法規の整理</p>
+<p>複数案の比較</p>
+<p>行政協議資料</p>
+<p>発注者向け説明資料</p>
+<p>報告書構成</p>
+<p>設計判断を伴う検討</p>
+<p>リスク整理</p>
+<p>長文資料の構造化</p>
+<p>矛盾点の洗い出し</p>
+<p>上記であっても、まず通常モデルで論点整理を行い、不十分な場合にThinkingへ切り替える運用を基本としてください。</p>
+<h3>Thinkingでも注意が必要なこと</h3>
+<p>法令判断を確定しない。</p>
+<p>公式資料を確認する。</p>
+<p>根拠URLを求める。</p>
+<p>URLや条文番号はAIに作らせたまま信用せず、存在確認と最新版確認を行う。</p>
+<p class="emphasis">不明点は「要確認」とさせる。</p>
+<p class="emphasis">行政判断、審査機関判断、メーカー仕様は必ず一次情報で確認する。</p>
+<p class="emphasis">公式情報：OpenAIヘルプでは、Thinkingはより複雑なタスク向けに深い推論を適用するモデルとして説明されています。</p>
+<p>出典：<a href="https://help.openai.com/ja-jp/articles/11909943-gpt-5-in-chatgpt" target="_blank" rel="noopener">https://help.openai.com/ja-jp/articles/11909943-gpt-5-in-chatgpt</a></p>
+<p>モデル名、利用枠、UI表示、ヘルプ記事名は変更される場合があります。最新の利用可否と追加クレジット要否は、社内運用マニュアル及び管理者案内を優先してください。</p>
+</section><section id="sec-13" class="section-card">
+  <h2><span class="sec-num">13</span>社員向け運用ルール</h2>
+  <p>業務利用は、社内で承認されたChatGPT Businessワークスペース及びMicrosoft 365 Copilotに限る。無料版、個人アカウント、未承認AIは業務利用しない。</p>
+<p>会社PCまたは会社貸与端末で利用し、私的利用はしない。音声機能は原則使用しない。</p>
+<p>ChatGPTは「下書き」「整理」「比較」「論点抽出」に使う。</p>
+<p class="emphasis">最終判断は設計者が行う。</p>
+<p class="emphasis">法規、条例、告示、行政資料、メーカー仕様は公式情報で確認する。</p>
+<p>根拠URLがない回答は、業務資料にそのまま使わない。</p>
+<p class="emphasis">URL、条文番号、資料名、数値は、AIの出力をそのまま信用せず、一次情報で存在確認・最新版確認を行う。</p>
+<p>不明点は不明のまま残し、確認事項として扱う。</p>
+<p class="emphasis">機密情報、個人情報、認証情報は入力しない。</p>
+<p class="emphasis">一時チャット、メモリOFF、カスタム指示であっても、機密情報、顧客情報、契約・見積・入札情報、未公開成果物、発注者からの要保護情報は入力しない。</p>
+<p>複雑な質問では、最初に解釈確認をさせる。</p>
+<p>成果物は、社内確認後に発注者・行政へ使用する。</p>
+<p>他社資料、メーカー資料、写真、図面、提案書、画像生成物を外部提出物に使用する場合は、著作権、利用許諾、出典、類似性、契約条件を確認する。</p>
+<p class="emphasis">追加クレジットが必要な機能、外部連携、GPT、Agent、Codex、画像生成、Deep research等は、社内運用マニュアルに従い、禁止または許可制として扱う。</p>
+</section><section id="sec-14" class="section-card">
+  <h2><span class="sec-num">14</span>著作権・知財・第三者資料の扱い（追加）</h2>
+  <p>AIに入力する資料とAIが生成した出力物の双方について、著作権、契約、守秘義務、発注者条件、社内規程を確認してください。</p>
+<p>公開されている資料でも、著作物であることに変わりはありません。全文貼付、図表・写真の転載、大量入力、利用規約に反する利用は避け、必要箇所の要約または最小限の引用にとどめてください。</p>
+<p>引用する場合は、引用箇所と自社文章を明確に分け、出典、文書名、発行元、版、確認日を記録してください。</p>
+<p>特定の建築家、設計事務所、作家、ブランド、キャラクター、作品名の作風をそのまま模倣させる依頼は避けてください。</p>
+<p>生成した文章、画像、パース、キャッチコピー、図表を外部提出物や提案書に使用する場合は、既存資料との類似性、第三者権利、利用許諾、発注者条件を確認してください。</p>
+<p>重要な成果物では、使用したプロンプト、入力資料の概要、生成日時、モデル、採用・不採用の判断理由を記録し、後から説明できる状態にしてください。</p>
+<p>著作権・知財の判断に迷う場合は、担当部門、法務・知財担当、または管理者に相談してください。</p>
+</section><section id="sec-15" class="section-card">
+  <h2><span class="sec-num">15</span>社内通知文の例</h2>
+  <p>社員各位</p>
+<p>ChatGPTの業務活用を進めるにあたり、回答品質のばらつき、誤情報、根拠不明の断定、機密情報入力リスクを抑えるため、初期設定と入力テンプレートを標準化します。</p>
+<p>本設定は、建築設計業務における設計検討、法規確認の下調べ、行政協議資料、発注者説明資料、議事録、技術比較、報告書、チェックリスト作成を想定しています。</p>
+<p>各自、以下の手順に従い、ChatGPTのカスタム指示とメモリ設定を行ってください。</p>
+<p class="emphasis">本資料は初期設定と入力方法の補助資料です。利用できるAI、アカウント、端末、入力禁止情報、クレジット機能、外部連携、インシデント対応については、ChatGPT Business社内運用マニュアルを優先してください。</p>
+<p>重要事項：</p>
+<p class="emphasis">ChatGPTの回答は最終判断ではありません。</p>
+<p class="emphasis">法令、条例、告示、行政資料、メーカー仕様、数値情報は、必ず公式資料または一次情報で確認してください。</p>
+<p class="emphasis">不明点は「不明」「要確認」として扱ってください。</p>
+<p class="emphasis">個人情報、顧客情報、契約・見積・入札などの未公開情報、成果物原本、認証情報は入力しないでください。</p>
+<p class="emphasis">無料版、個人アカウント、未承認AI、会社外端末での業務利用は禁止です。</p>
+<p class="emphasis">一時チャットであっても、機密情報や未公開成果物の入力は禁止です。</p>
+<p>他社資料、メーカー資料、写真、図面、画像生成物を使用する場合は、著作権、利用許諾、出典、類似性を確認してください。</p>
+</section><section id="sec-16" class="section-card">
+  <h2><span class="sec-num">16</span>管理職・推進担当向け補足</h2>
+  <p>社内展開では、単に「ChatGPTを使ってください」と案内するだけでは、利用者ごとの品質差が大きくなります。</p>
+<p>特に建築設計業務では、根拠不明の回答、古い情報、法規の誤読、自治体条例の見落としが実務リスクになります。</p>
+<p>そのため、展開時は次の点をセットで行うことを推奨します。</p>
+<ol>
+<li>1. 初期設定の統一：全社員に同じカスタム指示を入れてもらう。</li>
+<li>2. 入力テンプレートの配布：法規確認、報告書作成、議事録整理、比較検討のテンプレートを配布する。</li>
+<li>3. 禁止情報の周知：個人情報、顧客情報、契約・見積・入札情報、認証情報、未公開成果物の入力禁止を明確にする。</li>
+<li>4. 社内運用マニュアルとの一体周知：利用可能なAI、端末、私的利用禁止、音声機能、クレジット機能、外部連携、インシデント対応を併せて説明する。</li>
+<li>5. 著作権・知財ルールの周知：公開資料の全文貼付禁止、引用・出典ルール、画像生成物の外部使用時の確認、作風模倣の禁止を説明する。</li>
+<li>6. レビュー責任の明確化：AI出力の一次確認者、承認者、対外使用前の確認手順を明確にする。</li>
+<li>7. 更新管理：OpenAIのUI、モデル名、利用枠、クレジット要否は変わるため、版管理と定期見直しを行う。</li>
+</ol>
+</section><section id="sec-17" class="section-card">
+  <h2><span class="sec-num">17</span>社員向け最短手順</h2>
+  <p>初めて使う社員には、まずこれだけ実施してもらいます。</p>
+<ol>
+<li>1. 当社ChatGPT Businessワークスペースに、会社PCまたは会社貸与端末からログインしていることを確認する。</li>
+<li>2. カスタム指示を開く。</li>
+<li>3. 「ChatGPTに知っておいてほしいこと」に、3-1の文章を貼る。</li>
+<li>4. 「ChatGPTにどのように回答してほしいか」に、3-2の文章を貼る。</li>
+<li>5. チャット欄に、4のメモリ保存文を送る。</li>
+<li>6. メモリには一般的な回答方針だけを保存し、案件名・顧客名・個人情報・未公開資料は保存させない。</li>
+<li>7. 複雑な依頼では、必ず「まだ最終回答しないでください」から始める。</li>
+<li>8. 法規・行政・メーカー仕様・コストは、必ず公式情報で確認する。</li>
+<li>9. 一時チャットであっても、機密情報、顧客情報、契約・見積・入札情報、未公開成果物、認証情報は入力しない。</li>
+<li>10. 外部提出物に使う文章・画像・図表は、著作権、利用許諾、出典、類似性を確認する。</li>
+</ol>
+</section><section id="sec-18" class="section-card">
+  <h2><span class="sec-num">18</span>今後の整備推奨</h2>
+  <p>社内展開用として、次の資料を追加整備すると実務導入しやすくなります。</p>
+<div class="copybox"><pre>
+配布資料：本資料を要約した1〜2ページ版。
+実演用シナリオ：議事録整理、法規確認の下調べ、行政協議メモ、外装材比較表、報告書たたき台。
+社内ルール：入力禁止情報、根拠確認ルール、成果物のレビュー責任、一時チャットの使い方、停止時の代替手順。
+著作権・知財ルール：公開資料の扱い、引用ルール、画像生成物の利用、作風模倣の禁止、外部提出前の類似性確認、生成過程の記録。
+クレジット・機能制限一覧：通常チャット、Thinking、Pro、Deep research、画像生成、Agent、Codex等の利用可否と許可手順。
+インシデント対応フロー：誤入力、漏えい疑い、不審挙動、誤招待、外部連携の誤使用時の連絡先と初動。
+管理職向け説明：生産性向上だけでなく、品質の標準化、若手支援、ナレッジ共有、確認漏れ防止を目的として位置づける。
+</pre></div>
+</section><section id="sec-19" class="section-card">
+  <h2><span class="sec-num">19</span>参考URL</h2>
+  <p class="note">参考URL、モデル名、機能名、ヘルプ記事名は変更される場合があります。社内配布前に最新版を確認してください。</p>
+<p>ChatGPT Custom Instructions - OpenAI Help Center
+<a href="https://help.openai.com/ja-jp/articles/8096356-chatgpt-custom-instructions" target="_blank" rel="noopener">https://help.openai.com/ja-jp/articles/8096356-chatgpt-custom-instructions</a></p>
+<p>ChatGPT Memory FAQ - OpenAI Help Center
+<a href="https://help.openai.com/en/articles/8590148-memory-in-chatgpt-remembering-what-you-chat-about" target="_blank" rel="noopener">https://help.openai.com/en/articles/8590148-memory-in-chatgpt-remembering-what-you-chat-about</a></p>
+<p>一時チャットFAQ - OpenAI Help Center
+<a href="https://help.openai.com/ja-jp/articles/8914046-temporary-chat-faq" target="_blank" rel="noopener">https://help.openai.com/ja-jp/articles/8914046-temporary-chat-faq</a></p>
+<p>GPT-5.5 in ChatGPT - OpenAI Help Center
+<a href="https://help.openai.com/ja-jp/articles/11909943-gpt-5-in-chatgpt" target="_blank" rel="noopener">https://help.openai.com/ja-jp/articles/11909943-gpt-5-in-chatgpt</a></p>
+<p>Customizing Your ChatGPT Personality - OpenAI Help Center
+<a href="https://help.openai.com/en/articles/11899719-customizing-your-chatgpt-personality" target="_blank" rel="noopener">https://help.openai.com/en/articles/11899719-customizing-your-chatgpt-personality</a></p>
+<p>ChatGPT Business - Models &amp; Limits - OpenAI Help Center
+<a href="https://help.openai.com/en/articles/12003714-chatgpt-business-models-limits" target="_blank" rel="noopener">https://help.openai.com/en/articles/12003714-chatgpt-business-models-limits</a></p>
+<p>AIと著作権について - 文化庁
+<a href="https://www.bunka.go.jp/seisaku/chosakuken/aiandcopyright.html" target="_blank" rel="noopener">https://www.bunka.go.jp/seisaku/chosakuken/aiandcopyright.html</a></p>
+</section>
+  </main>
+</div>
+<footer class="footer">
+  <p>本HTMLは社内配布用に、原稿DOCXの内容を読みやすく整形したものです。正式な運用判断は社内運用マニュアル及び担当部門の指示を優先してください。</p>
+</footer>
+</body>
+</html>
